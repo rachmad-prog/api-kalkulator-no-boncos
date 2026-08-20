@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CalculationHistory {
+  id              Int      @id @default(autoincrement())
+  type            String   @default("TESTING")
+  margin          Float
+  expectedClosing Int
+  totalBiayaIklan Float
+  cpr             Float
+  batasMaxCpr     Float
+  batasAmanCpr    Float?
+  batasBelanja    Float?
+  omset           Float
+  profitBersih    Float
+  createdAt       DateTime @default(now())
+}
+
+model DailyReport {
+  id              Int      @id @default(autoincrement())
+  month           String
+  productName     String
+  margin          Float
+  date            Int
+  realWa          Int      @default(0)
+  closing         Int      @default(0)
+  potonganOngkir  Float    @default(0)
+  biayaIklan      Float    @default(0)
+  createdAt       DateTime @default(now())
+}
